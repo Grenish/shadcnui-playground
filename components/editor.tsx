@@ -5,7 +5,7 @@ import Editor, { useMonaco } from "@monaco-editor/react";
 
 export const DEFAULT_CODE = `import React from 'react';
 import { Button, Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter, Input, Label, InputGroup, InputGroupAddon, InputGroupInput, InputGroupTextarea } from "@ui";
-import { Mail, Github, Sun, Moon, Star, GitFork, Terminal, User, BookA } from "lucide-react";
+import { Mail, Github, Sun, Moon, Star, User, BookA } from "lucide-react";
 
 export default function Page() {
   return (
@@ -56,7 +56,7 @@ export default function Page() {
             </div>
             <div className="grid gap-2">
               <Label htmlFor="password">Password</Label>
-              <Input id="password" type="password" />
+              <Input id="password" type="password" placeholder="••••••••"/>
             </div>
           </CardContent>
           <CardFooter className="flex flex-col gap-4">
@@ -79,7 +79,7 @@ export default function Page() {
           </CardFooter>
         </Card>
 
-        <Card className="w-full shadow-sm flex flex-col">
+        <Card className="w-full shadow-sm flex flex-col pb-0">
           <CardHeader>
             <CardTitle className="text-lg">Profile Settings</CardTitle>
             <CardDescription>Manage your public profile and bio.</CardDescription>
@@ -100,11 +100,11 @@ export default function Page() {
                 <InputGroupAddon>
                   <BookA />
                 </InputGroupAddon>
-                <InputGroupTextarea placeholder="one two three" className="max-h-[100px]" />
+                <InputGroupTextarea placeholder="I love jane doe, and I think I might be a psycho. HELP ME" className="max-h-[100px]" />
               </InputGroup>
             </div>
           </CardContent>
-          <CardFooter className="justify-between border-t bg-muted/50">
+          <CardFooter className="justify-between border-t bg-muted/50 pb-4">
             <p className="text-sm text-muted-foreground">Last updated 2 days ago</p>
             <Button size="sm">Save Changes</Button>
           </CardFooter>
