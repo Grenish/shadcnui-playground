@@ -6,6 +6,7 @@ import { Separator } from "@/components/ui/separator";
 import * as esbuild from "esbuild-wasm";
 import { LayoutTemplate, Loader2, RotateCcw } from "lucide-react";
 import { Kbd } from "./ui/kbd";
+import { Spinner } from "./ui/spinner";
 import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupText } from "./ui/input-group";
 import { Button } from "./ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger } from "./ui/dialog";
@@ -540,7 +541,12 @@ ${cssToUse}
                     </div>
                 </div>
                 <Separator />
-                <div className="flex-1 bg-white">
+                <div className="flex-1 bg-white relative">
+                    {(!isReady || isCompiling) && (
+                        <div className="absolute inset-0 flex items-center justify-center bg-white/50 z-10">
+                            <Spinner className="w-8 h-8 text-primary" />
+                        </div>
+                    )}
                     <iframe
                         ref={iframeRef}
                         className="w-full h-full border-none"
